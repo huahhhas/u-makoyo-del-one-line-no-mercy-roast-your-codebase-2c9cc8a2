@@ -11,12 +11,20 @@ LINE = (
 )
 
 
+def validate(line: str) -> str:
+    """Return the entry line, stripped, after checking the gate."""
+    text = line.strip()
+    assert 1 <= len(text) <= 180, f"line is {len(text)} chars"
+    assert "\n" not in text
+    assert text == text.strip(), "leading/trailing whitespace"
+    return text
+
+
 def main() -> None:
-    assert 1 <= len(LINE) <= 180, f"line is {len(LINE)} chars"
-    assert "\n" not in LINE
+    text = validate(LINE)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
+        f.write(text)
 
 
 if __name__ == "__main__":
